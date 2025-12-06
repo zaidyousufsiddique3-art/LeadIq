@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0B0F19;
+  --color-surface: #111827;
+  --color-primary: #4F8CF4;
+  --color-secondary: #7C3AED;
+  --color-accent: #06B6D4;
+  --font-sans: Inter, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-background text-gray-100 font-sans antialiased overflow-x-hidden;
+}
+
+@utility glass {
+  @apply backdrop-blur-md bg-white/5 border border-white/10 shadow-xl;
+}
+
+.glass-card {
+  @apply glass rounded-xl p-6 transition-all duration-300;
+}
+
+.neon-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+}
+
+.neon-border {
+  @apply ring-1 ring-white/10 hover:ring-primary/50 transition-all duration-300;
+}
+
+.btn-primary {
+  @apply px-6 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-white font-medium transition-all shadow-lg shadow-primary/25 disabled:opacity-50 cursor-pointer;
+}
+
+.input-field {
+  @apply w-full px-4 py-3 rounded-lg bg-surface border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/50 outline-none transition-all placeholder:text-gray-500 text-white;
+}
+
+/* Animations */
+@keyframes thinking {
+  0% {
+    border-color: rgba(124, 58, 237, 0.2);
+  }
+
+  50% {
+    border-color: rgba(124, 58, 237, 0.8);
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
+  }
+
+  100% {
+    border-color: rgba(124, 58, 237, 0.2);
+  }
+}
+
+.thinking-border {
+  animation: thinking 2s infinite ease-in-out;
+}
